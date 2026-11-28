@@ -51,6 +51,25 @@ public class Main {
                     || demo.totalCost() != 1100) {
                 throw new AssertionError("Factory or cost test failed");
             }
+            OnlineAdvertisement onlineAd = (OnlineAdvertisement) online.createAdvertisement();
+            PrintAdvertisement printAd = (PrintAdvertisement) print.createAdvertisement();
+            if (onlineAd.remainingBudget() != 500 || !onlineAd.hasBudget()
+                    || printAd.remainingBudget() != 400
+                    || Math.abs(onlineAd.costPerImpression() - 0.1) > 0.000001
+                    || printAd.halfCirculationCost() != 300 || !printAd.hasCopies()
+                    || ((OnlineAdvertisementFactory) online).doubleReachCost() != 1000
+                    || ((PrintAdvertisementFactory) print).doubleCirculationCost() != 1200) {
+                throw new AssertionError("Own methods test failed");
+            }
+            onlineAd.increaseImpressions(1000);
+            if (onlineAd.getImpressions() != 6000 || onlineAd.calculateCost() != 600) {
+                throw new AssertionError("Increase impressions test failed");
+            }
+            onlineAd.setBudget(0);
+            printAd.setCopies(0);
+            if (onlineAd.hasBudget() || printAd.hasCopies()) {
+                throw new AssertionError("Zero value test failed");
+            }
             online.setBudget(499);
             if (online.canPublish() || !online.runCampaign().equals("Budget exceeded")) {
                 throw new AssertionError("Budget test failed");
