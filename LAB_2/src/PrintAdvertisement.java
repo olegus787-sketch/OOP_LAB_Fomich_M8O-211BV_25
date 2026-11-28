@@ -12,18 +12,18 @@ public class PrintAdvertisement extends Advertisement {
     }
 
     public String getPublication() { return publication; }
-    public void setPublication(String publication) {
+    public final void setPublication(String publication) {
         this.publication = java.util.Objects.requireNonNull(publication);
     }
     public int getCopies() { return copies; }
-    public void setCopies(int copies) {
+    public final void setCopies(int copies) {
         if (copies < 0) {
             throw new IllegalArgumentException("Invalid copies");
         }
         this.copies = copies;
     }
     public double getPricePerCopy() { return pricePerCopy; }
-    public void setPricePerCopy(double pricePerCopy) {
+    public final void setPricePerCopy(double pricePerCopy) {
         if (!Double.isFinite(pricePerCopy) || pricePerCopy < 0) {
             throw new IllegalArgumentException("Invalid price");
         }
