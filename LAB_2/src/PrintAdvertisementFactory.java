@@ -49,4 +49,8 @@ public class PrintAdvertisementFactory extends AdvertisementFactory {
         }
         return count * pricePerCopy;
     }
+
+    public double doubleCirculationCost() {
+        return estimateCost() * 2;
+    }
 }
