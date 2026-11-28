@@ -12,14 +12,14 @@ public class OnlineAdvertisement extends Advertisement {
     }
 
     public String getPlatform() { return platform; }
-    public void setPlatform(String platform) { this.platform = java.util.Objects.requireNonNull(platform); }
+    public final void setPlatform(String platform) { this.platform = java.util.Objects.requireNonNull(platform); }
     public int getImpressions() { return impressions; }
-    public void setImpressions(int impressions) {
+    public final void setImpressions(int impressions) {
         if (impressions < 0) throw new IllegalArgumentException("Invalid impressions");
         this.impressions = impressions;
     }
     public double getCostPerThousand() { return costPerThousand; }
-    public void setCostPerThousand(double costPerThousand) {
+    public final void setCostPerThousand(double costPerThousand) {
         if (!Double.isFinite(costPerThousand) || costPerThousand < 0) {
             throw new IllegalArgumentException("Invalid rate");
         }
