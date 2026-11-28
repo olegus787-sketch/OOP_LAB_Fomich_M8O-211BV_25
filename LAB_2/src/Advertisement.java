@@ -27,4 +27,12 @@ public abstract class Advertisement {
     public boolean isAffordable() {
         return calculateCost() <= budget;
     }
+
+    public double remainingBudget() {
+        return budget - calculateCost();
+    }
+
+    public boolean hasBudget() {
+        return budget > 0;
+    }
 }
