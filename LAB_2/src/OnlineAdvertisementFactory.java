@@ -47,4 +47,8 @@ public class OnlineAdvertisementFactory extends AdvertisementFactory {
         }
         return count / 1000.0 * costPerThousand;
     }
+
+    public double doubleReachCost() {
+        return estimateCost() * 2;
+    }
 }
