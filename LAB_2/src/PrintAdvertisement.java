@@ -44,4 +44,12 @@ public class PrintAdvertisement extends Advertisement {
         }
         setCopies(Math.addExact(copies, additional));
     }
+
+    public double halfCirculationCost() {
+        return (copies / 2) * pricePerCopy;
+    }
+
+    public boolean hasCopies() {
+        return copies > 0;
+    }
 }
