@@ -10,15 +10,15 @@ public class Main {
     }
 
     public AdvertisementFactory getOnlineFactory() { return onlineFactory; }
-    public void setOnlineFactory(AdvertisementFactory factory) {
+    public final void setOnlineFactory(AdvertisementFactory factory) {
         onlineFactory = java.util.Objects.requireNonNull(factory);
     }
     public AdvertisementFactory getPrintFactory() { return printFactory; }
-    public void setPrintFactory(AdvertisementFactory factory) {
+    public final void setPrintFactory(AdvertisementFactory factory) {
         printFactory = java.util.Objects.requireNonNull(factory);
     }
     public String getHeading() { return heading; }
-    public void setHeading(String heading) { this.heading = java.util.Objects.requireNonNull(heading); }
+    public final void setHeading(String heading) { this.heading = java.util.Objects.requireNonNull(heading); }
 
     public void showCampaign(AdvertisementFactory factory) {
         System.out.println("Cost: " + factory.estimateCost());
