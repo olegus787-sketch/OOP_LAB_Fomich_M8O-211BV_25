@@ -40,4 +40,15 @@ public class OnlineAdvertisement extends Advertisement {
         }
         return impressions * clickRate;
     }
+
+    public double costPerImpression() {
+        return costPerThousand / 1000.0;
+    }
+
+    public void increaseImpressions(int additional) {
+        if (additional < 0) {
+            throw new IllegalArgumentException("Invalid increment");
+        }
+        setImpressions(Math.addExact(impressions, additional));
+    }
 }
